@@ -7,6 +7,7 @@
     "type": "module",
     "main": "src/popup.html",
     "scripts": {
+        "check": "npm run lint && npm run format:check",
         "clean:files": "rm -f *.pem *.zip",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
