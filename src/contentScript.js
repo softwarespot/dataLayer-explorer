@@ -75,6 +75,7 @@
                 }
                 return getPagesEntries();
             case EVENT_REMOVE_DATALAYER_PAGES_ENTRIES:
+                state.currPage.entries = [];
                 removePagesEntries();
                 return true;
             default:
