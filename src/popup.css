@@ -20,6 +20,11 @@
     --event-bg: #0984e3;
     --event-text: #ecf0f1;
     --event-content-bg: #fff;
+    --json-key-color: #005cc5;
+    --json-boolean-color: #6f42c1;
+    --json-number-color: #b54708;
+    --json-null-color: #b42318;
+    --json-string-color: #11734b;
 }
 
 /* Dark theme */
@@ -37,6 +42,11 @@ body.dark-theme {
     --event-bg: #0d47a1;
     --event-text: #e0e0e0;
     --event-content-bg: #252526;
+    --json-key-color: #79c0ff;
+    --json-boolean-color: #d2a8ff;
+    --json-number-color: #ffa657;
+    --json-null-color: #ff7b72;
+    --json-string-color: #7ee787;
     --error-text-color: #f48771;
 }
 
@@ -476,23 +486,23 @@ pre {
 
 /* JSON syntax highlighting */
 .json-key {
-    color: var(--primary-color);
+    color: var(--json-key-color);
 }
 
 .json-boolean {
-    color: #6c5ce7;
+    color: var(--json-boolean-color);
 }
 
 .json-number {
-    color: #e17055;
+    color: var(--json-number-color);
 }
 
 .json-null {
-    color: #d63031;
+    color: var(--json-null-color);
 }
 
 .json-string {
-    color: #00b894;
+    color: var(--json-string-color);
 }
 
 /* Column format styles */
