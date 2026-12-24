@@ -1,11 +1,10 @@
 import js from '@eslint/js';
+import eslintConfigPrettier from 'eslint-config-prettier/flat';
 import { importX } from 'eslint-plugin-import-x';
 import pluginNode from 'eslint-plugin-n';
-import pluginPerfectionist from 'eslint-plugin-perfectionist';
-import pluginPrettier from 'eslint-plugin-prettier';
+import perfectionist from 'eslint-plugin-perfectionist';
 import pluginPromise from 'eslint-plugin-promise';
 import pluginSecurity from 'eslint-plugin-security';
-import pluginSimpleImportSort from 'eslint-plugin-simple-import-sort';
 import pluginSonarjs from 'eslint-plugin-sonarjs';
 import pluginUnicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
@@ -28,9 +27,7 @@ export default [
             sourceType: 'module',
         },
         plugins: {
-            perfectionist: pluginPerfectionist,
-            prettier: pluginPrettier,
-            'simple-import-sort': pluginSimpleImportSort,
+            perfectionist,
             unicorn: pluginUnicorn,
         },
         rules: {
@@ -40,37 +37,12 @@ export default [
             'n/no-unpublished-import': 'off',
             'n/no-unsupported-features/es-syntax': 'off',
 
-            'perfectionist/sort-objects': [
-                'warn',
-                { ignoreCase: false, type: 'natural', useConfigurationIf: { objectType: 'destructured' } },
-                { ignoreCase: false, type: 'alphabetical' },
-            ],
-            'prettier/prettier': [
-                'error',
-                {
-                    printWidth: 120,
-                    singleQuote: true,
-                    tabWidth: 4,
-                },
-            ],
+            'perfectionist/sort-imports': ['error', { order: 'asc', type: 'natural' }],
+            'perfectionist/sort-objects': ['warn', { order: 'asc', type: 'natural' }],
             'security/detect-object-injection': 'off',
-            'simple-import-sort/imports': [
-                'error',
-                {
-                    groups: [
-                        ['^node:'],
-                        ['^react', '^@?\\w'],
-                        ['^(constants)(/.*|$)'],
-                        ['^(api|assets|components|contexts|hooks|interfaces|lib|pages|router|types)(/.*|$)'],
-                        ['^\\u0000'],
-                        ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
-                        ['^\\./(?=.*/)(?!/?$)', '^\\.(?!/?$)', '^\\./?$'],
-                        ['^.+\\.s?css$'],
-                    ],
-                },
-            ],
             'sonarjs/no-nested-functions': 'off',
             'unicorn/prefer-node-protocol': 'error',
         },
     },
+    eslintConfigPrettier,
 ];
