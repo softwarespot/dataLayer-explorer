@@ -21,10 +21,11 @@
 
             dataLayer.push = new Proxy(dataLayer.push, {
                 apply(target, thisArg, args) {
-                    const event = args[0];
                     const trace = getTrace();
                     const res = Reflect.apply(target, thisArg, args);
-                    sendEvent(name, event, trace);
+                    for (const event of args) {
+                        sendEvent(name, event, trace);
+                    }
                     return res;
                 },
             });
