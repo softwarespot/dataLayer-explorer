@@ -8,12 +8,12 @@
     "main": "src/popup.html",
     "scripts": {
         "clean:files": "rm -f *.pem *.zip",
-        "make:zip": "crx pack ./src --zip-output dle.zip && rm ./key.pem",
+        "make:zip": "crx pack ./src --zip-output dle.zip",
         "start": "PORT=8100 node ./scripts/dev_server.js"
     },
     "devDependencies": {
         "@eslint/js": "^9.39.5",
-        "crx": "^5.1.0",
+        "crx": "^6.0.0",
         "eslint": "^9.39.5",
         "eslint-config-prettier": "^10.2.0",
         "eslint-plugin-import": "^2.32.0",
