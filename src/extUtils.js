@@ -1,10 +1,10 @@
 export async function sendToBackground(event, data = undefined) {
-    /* eslint-disable sort-keys-fix/sort-keys-fix */
+    /* eslint-disable perfectionist/sort-objects */
     return chrome.runtime.sendMessage({
         event,
         data,
     });
-    /* eslint-enable sort-keys-fix/sort-keys-fix */
+    /* eslint-enable perfectionist/sort-objects */
 }
 
 export async function sendToContentScript(event, data = undefined) {

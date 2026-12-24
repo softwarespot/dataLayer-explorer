@@ -1,19 +1,18 @@
 import js from '@eslint/js';
-import pluginImport from 'eslint-plugin-import';
+import { importX } from 'eslint-plugin-import-x';
 import pluginNode from 'eslint-plugin-n';
+import pluginPerfectionist from 'eslint-plugin-perfectionist';
 import pluginPrettier from 'eslint-plugin-prettier';
 import pluginPromise from 'eslint-plugin-promise';
 import pluginSecurity from 'eslint-plugin-security';
 import pluginSimpleImportSort from 'eslint-plugin-simple-import-sort';
 import pluginSonarjs from 'eslint-plugin-sonarjs';
-import pluginSortDestructureKeys from 'eslint-plugin-sort-destructure-keys';
-import pluginSortKeysFix from 'eslint-plugin-sort-keys-fix';
 import pluginUnicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
 
 export default [
     js.configs.recommended,
-    pluginImport.flatConfigs.recommended,
+    importX.flatConfigs.recommended,
     pluginNode.configs['flat/recommended-script'],
     pluginPromise.configs['flat/recommended'],
     pluginSecurity.configs.recommended,
@@ -29,19 +28,23 @@ export default [
             sourceType: 'module',
         },
         plugins: {
+            perfectionist: pluginPerfectionist,
             prettier: pluginPrettier,
             'simple-import-sort': pluginSimpleImportSort,
-            'sort-destructure-keys': pluginSortDestructureKeys,
-            'sort-keys-fix': pluginSortKeysFix,
             unicorn: pluginUnicorn,
         },
         rules: {
-            'import/extensions': ['error', 'ignorePackages'],
+            'import-x/extensions': ['error', 'ignorePackages'],
 
             // NOTE: Currently broken. URL: https://github.com/import-js/eslint-plugin-import/issues/3082
             'n/no-unpublished-import': 'off',
             'n/no-unsupported-features/es-syntax': 'off',
 
+            'perfectionist/sort-objects': [
+                'warn',
+                { ignoreCase: false, type: 'natural', useConfigurationIf: { objectType: 'destructured' } },
+                { ignoreCase: false, type: 'alphabetical' },
+            ],
             'prettier/prettier': [
                 'error',
                 {
@@ -67,8 +70,6 @@ export default [
                 },
             ],
             'sonarjs/no-nested-functions': 'off',
-            'sort-destructure-keys/sort-destructure-keys': 'warn',
-            'sort-keys-fix/sort-keys-fix': 'warn',
             'unicorn/prefer-node-protocol': 'error',
         },
     },

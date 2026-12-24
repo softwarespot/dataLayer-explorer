@@ -41,7 +41,7 @@ const EVENT_GET_DATALAYER_STATUS = 'GET_DATALAYER_STATUS';
 const EVENT_GET_DATALAYER_PAGES_ENTRIES = 'GET_DATALAYER_PAGES_ENTRIES';
 const EVENT_REMOVE_DATALAYER_PAGES_ENTRIES = 'REMOVE_DATALAYER_PAGES_ENTRIES';
 
-/* eslint-disable sort-keys-fix/sort-keys-fix */
+/* eslint-disable perfectionist/sort-objects */
 const state = {
     dom: {
         title: document.getElementById('header-title'),
@@ -76,7 +76,7 @@ const state = {
         entryIds: new Map(),
     },
 };
-/* eslint-enable sort-keys-fix/sort-keys-fix */
+/* eslint-enable perfectionist/sort-objects */
 
 addEventListener(document, 'DOMContentLoaded', async () => {
     state.config = await getConfig();
@@ -283,7 +283,7 @@ async function getConfig() {
         }
 
         // Taken from "background.js"
-        /* eslint-disable sort-keys-fix/sort-keys-fix */
+        /* eslint-disable perfectionist/sort-objects */
         return {
             searchTerm: '',
             expandAll: false,
@@ -291,7 +291,7 @@ async function getConfig() {
             formatMode: FORMAT_MODE_JSON,
             themeMode: THEME_MODE_LIGHT,
         };
-        /* eslint-enable sort-keys-fix/sort-keys-fix */
+        /* eslint-enable perfectionist/sort-objects */
     }
     return sendToBackground(EVENT_LOAD_CONFIG);
 }
@@ -340,7 +340,7 @@ async function queryDataLayerStatus() {
 
 async function queryDataLayerPagesEntries() {
     if (ENVIRONMENT === 'development') {
-        /* eslint-disable sort-keys-fix/sort-keys-fix */
+        /* eslint-disable perfectionist/sort-objects */
         return {
             pages: [
                 {
@@ -556,7 +556,7 @@ async function queryDataLayerPagesEntries() {
             maxPages: 8,
             updatedAtMs: Date.now(),
         };
-        /* eslint-enable sort-keys-fix/sort-keys-fix */
+        /* eslint-enable perfectionist/sort-objects */
     }
     return sendToContentScript(EVENT_GET_DATALAYER_PAGES_ENTRIES);
 }
@@ -847,12 +847,12 @@ function getPagesDataFromEventElements(eventEls) {
 
             const pageURL = safeDecode(eventEl.getAttribute('data-page-url'));
 
-            /* eslint-disable sort-keys-fix/sort-keys-fix */
+            /* eslint-disable perfectionist/sort-objects */
             pages[pageIdx] = {
                 url: pageURL,
                 events: [],
             };
-            /* eslint-enable sort-keys-fix/sort-keys-fix */
+            /* eslint-enable perfectionist/sort-objects */
         }
 
         const pageIdx = idxByPageId.get(pageId);

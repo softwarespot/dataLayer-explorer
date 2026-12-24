@@ -27,14 +27,14 @@
         config: await sendToBackground(EVENT_LOAD_CONFIG),
         status: EVENT_DATALAYER_LOADING,
 
-        /* eslint-disable sort-keys-fix/sort-keys-fix */
+        /* eslint-disable perfectionist/sort-objects */
         currPage: {
             id: crypto.randomUUID(),
             entries: [],
             url: window.location.href,
             updatedAtMs: Date.now(),
         },
-        /* eslint-enable sort-keys-fix/sort-keys-fix */
+        /* eslint-enable perfectionist/sort-objects */
     };
 
     // Defer sending the count and status to the "background.js", if multiple entries are being pushed
@@ -113,13 +113,13 @@
     loadScript(chrome.runtime.getURL('init.js'));
 
     function getDefaultPageEntries() {
-        /* eslint-disable sort-keys-fix/sort-keys-fix */
+        /* eslint-disable perfectionist/sort-objects */
         return {
             pages: [state.currPage],
             maxPages: state.config.maxPages,
             updatedAtMs: Date.now(),
         };
-        /* eslint-enable sort-keys-fix/sort-keys-fix */
+        /* eslint-enable perfectionist/sort-objects */
     }
 
     function getPagesEntries() {
@@ -182,12 +182,12 @@
     }
 
     async function sendToBackground(event, data = undefined) {
-        /* eslint-disable sort-keys-fix/sort-keys-fix */
+        /* eslint-disable perfectionist/sort-objects */
         return chrome.runtime.sendMessage({
             event,
             data,
         });
-        /* eslint-enable sort-keys-fix/sort-keys-fix */
+        /* eslint-enable perfectionist/sort-objects */
     }
 
     // A utility function for supporting async/await in "onMessage".
@@ -220,7 +220,7 @@
                 return;
             }
 
-            /* eslint-disable sort-keys-fix/sort-keys-fix */
+            /* eslint-disable perfectionist/sort-objects */
 
             window.postMessage(
                 {
@@ -232,7 +232,7 @@
                 },
                 '*',
             );
-            /* eslint-enable sort-keys-fix/sort-keys-fix */
+            /* eslint-enable perfectionist/sort-objects */
         });
     }
 })();

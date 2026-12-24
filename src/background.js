@@ -18,7 +18,7 @@ const EVENT_SYNC_DATALAYER_STATUS = 'SYNC_DATALAYER_STATUS';
 registerHandlerFromPopup(async (req, sender) => {
     switch (req.event) {
         case EVENT_LOAD_CONFIG: {
-            /* eslint-disable sort-keys-fix/sort-keys-fix */
+            /* eslint-disable perfectionist/sort-objects */
             const defaultConfig = {
                 searchTerm: '',
                 expandAll: false,
@@ -26,7 +26,7 @@ registerHandlerFromPopup(async (req, sender) => {
                 formatMode: 'json',
                 themeMode: 'light',
             };
-            /* eslint-enable sort-keys-fix/sort-keys-fix */
+            /* eslint-enable perfectionist/sort-objects */
 
             const res = await chrome.storage.local.get(['config']);
             if (!isObject(res.config)) {
@@ -52,7 +52,7 @@ registerHandlerFromPopup(async (req, sender) => {
 });
 
 function syncDataLayerStatus(tab, data) {
-    /* eslint-disable sort-keys-fix/sort-keys-fix */
+    /* eslint-disable perfectionist/sort-objects */
     chrome.action.setBadgeTextColor({ color: COLOR_WHITE, tabId: tab.id });
 
     switch (data.status) {
@@ -81,7 +81,7 @@ function syncDataLayerStatus(tab, data) {
             });
             break;
     }
-    /* eslint-enable sort-keys-fix/sort-keys-fix */
+    /* eslint-enable perfectionist/sort-objects */
 }
 
 // Shared utils

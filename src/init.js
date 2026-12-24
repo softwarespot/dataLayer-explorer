@@ -123,7 +123,7 @@
         }, 256);
 
         return (name, event, trace) => {
-            /* eslint-disable sort-keys-fix/sort-keys-fix */
+            /* eslint-disable perfectionist/sort-objects */
             entries.push({
                 id: crypto.randomUUID(),
                 name,
@@ -131,7 +131,7 @@
                 trace,
                 afterPageLoadMs: Math.abs(Date.now() - window.performance.timeOrigin),
             });
-            /* eslint-enable sort-keys-fix/sort-keys-fix */
+            /* eslint-enable perfectionist/sort-objects */
             deferSendEntries();
         };
     }
@@ -263,7 +263,7 @@
 
                 window.addEventListener('message', onMessage);
 
-                /* eslint-disable sort-keys-fix/sort-keys-fix */
+                /* eslint-disable perfectionist/sort-objects */
                 window.postMessage(
                     {
                         id: wantId,
@@ -273,7 +273,7 @@
                     },
                     '*',
                 );
-                /* eslint-enable sort-keys-fix/sort-keys-fix */
+                /* eslint-enable perfectionist/sort-objects */
 
                 function cleanup() {
                     window.removeEventListener('message', onMessage);
